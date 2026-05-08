@@ -635,6 +635,14 @@ function connectWS(code, pid) {
   ws.onmessage = (e) => handleMessage(JSON.parse(e.data));
   ws.onerror = () => toast("Connection error");
   ws.onclose = () => addFeed("Disconnected from server.", "system");
+  ws.onclose = (e) => {
+    if (e.code === 4003) {
+        toast("That seat is already taken — pick another");
+        showScreen('screen-joinselect');
+    } else {
+        addFeed("Disconnected from server.", "system");
+    }
+};
 }
 
 function send(obj) {
